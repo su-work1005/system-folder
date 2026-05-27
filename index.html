@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DESIGN Folder Structure Framework - WEBSITE & TELANI</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white shadow-lg border-b border-slate-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center space-x-3">
+        <div class="p-2.5 bg-indigo-600 rounded-xl text-white shadow-md shadow-indigo-500/20">
+          <i data-lucide="folder-git-2" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight">Hệ thống Tổ Chức Folder DESIGN - WEBSITE & TELANI</h1>
+          <p class="text-xs text-slate-400 font-medium">Tài liệu tương tác & Vận hành • 14 Designers + 5 Sellers</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+          <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+          System Upload
+        </span>
+        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Tài liệu nội bộ
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col lg:flex-row gap-8">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="w-full lg:w-64 shrink-0">
+      <nav class="space-y-1 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm sticky top-24">
+        <p class="text-[10px] font-bold tracking-wider text-slate-400 uppercase px-3 mb-2">Phân hệ chức năng</p>
+        
+        <button onclick="switchTab('overview')" id="btn-overview" class="tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 bg-indigo-50 text-indigo-600">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+          <span>Tổng quan hệ thống</span>
+        </button>
+
+        <button onclick="switchTab('tree-viewer')" id="btn-tree-viewer" class="tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+          <i data-lucide="folder-tree" class="w-5 h-5"></i>
+          <span>Sơ đồ Thư mục (Tree)</span>
+        </button>
+
+        <button onclick="switchTab('lifecycle')" id="btn-lifecycle" class="tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+          <i data-lucide="git-branch" class="w-5 h-5"></i>
+          <span>Vòng đời & Quy trình</span>
+        </button>
+
+        <button onclick="switchTab('naming')" id="btn-naming" class="tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+          <i data-lucide="text-cursor-input" class="w-5 h-5"></i>
+          <span>Kiểm tra tên file</span>
+        </button>
+
+        <button onclick="switchTab('operations')" id="btn-operations" class="tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+          <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+          <span>Vận hành & Phân quyền</span>
+        </button>
+
+        <div class="pt-4 mt-4 border-t border-slate-100">
+          <div class="bg-slate-50 rounded-xl p-3 text-xs text-slate-500 space-y-2">
+            <div class="flex justify-between">
+              <span>Quy mô team:</span>
+              <span class="font-bold text-slate-700">14 DSG + 5 SLR</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Khối lượng:</span>
+              <span class="font-bold text-slate-700">~70 Task/ngày</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Đơn Custom:</span>
+              <span class="font-bold text-slate-700">~700 đơn/ngày</span>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <section class="flex-1 min-w-0">
+      
+      <!-- TAB 1: OVERVIEW -->
+      <div id="tab-overview" class="tab-content space-y-6">
+        
+        <!-- NEW Optimized Storage Section with premium dashboard layout -->
+        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-slate-800">
+          <div class="max-w-3xl">
+            <span class="text-xs font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 px-3.5 py-1.5 rounded-full border border-indigo-500/30 backdrop-blur-sm">
+              Giải pháp Lưu trữ & Vận hành Độc quyền
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-4 tracking-tight text-white">
+              Cơ chế Quản lý Tài nguyên - System Upload UOYmedia
+            </h2>
+            <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+              Hệ thống lưu trữ dữ liệu tập trung được tùy biến tối ưu cho quy trình in ấn Print-on-Demand. Khác biệt hoàn toàn với các dịch vụ đám mây thông thường, <span class="text-indigo-400 font-semibold">System Upload UOYmedia</span> tích hợp cơ chế tự động hóa vòng đời dữ liệu để cân bằng 3 bài toán lớn:
+            </p>
+          </div>
+
+          <!-- Dynamic Metrics Grid inside Overview -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 pt-6 border-t border-slate-800/60">
+            <div class="bg-slate-800/40 p-4 rounded-2xl border border-slate-700/30">
+              <div class="flex items-center gap-2.5 text-indigo-400 mb-2">
+                <i data-lucide="zap" class="w-5 h-5"></i>
+                <h4 class="text-xs font-bold uppercase tracking-wider">Tốc độ & Trải nghiệm</h4>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Tách biệt phân hệ active giúp giảm thời gian duyệt thư mục hằng ngày. Designer chỉ làm việc trong không gian tập trung cực kỳ nhẹ và nhanh.
+              </p>
+            </div>
+
+            <div class="bg-slate-800/40 p-4 rounded-2xl border border-slate-700/30">
+              <div class="flex items-center gap-2.5 text-teal-400 mb-2">
+                <i data-lucide="database" class="w-5 h-5"></i>
+                <h4 class="text-xs font-bold uppercase tracking-wider">Khả năng Truy xuất</h4>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Chuẩn hóa cấu trúc đặt tên bất biến hỗ trợ công cụ tìm kiếm của hệ thống quét và trả kết quả file PSD gốc tức thời dưới 1 giây.
+              </p>
+            </div>
+
+            <div class="bg-slate-800/40 p-4 rounded-2xl border border-slate-700/30">
+              <div class="flex items-center gap-2.5 text-rose-400 mb-2">
+                <i data-lucide="hard-drive-download" class="w-5 h-5"></i>
+                <h4 class="text-xs font-bold uppercase tracking-wider">Tối ưu Dung lượng</h4>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Cơ chế tự động dọn dẹp các đơn hàng Custom sau 90 ngày (Auto-purge) loại bỏ hoàn toàn các file rác, tiết kiệm hàng chục TB dữ liệu thừa.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Modules Cards -->
+        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="layers" class="w-5 h-5 text-indigo-600"></i>
+          Cấu trúc 4 Phân hệ (Modules) Cốt lõi
+        </h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- 01_TASK -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-indigo-500/30 transition-all duration-200">
+            <div class="flex justify-between items-start">
+              <div class="p-3 bg-indigo-50 rounded-xl text-indigo-600">
+                <i data-lucide="rocket" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">ACTIVE 3 THÁNG</span>
+            </div>
+            <h4 class="text-base font-bold text-slate-900 mt-4">01_TASK (Task Gốc Active)</h4>
+            <p class="text-xs text-slate-500 mt-1">Lưu trữ toàn bộ Task thiết kế gốc đang hoạt động trong vòng 3 tháng gần nhất.</p>
+            <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs">
+              <div class="flex justify-between text-slate-600">
+                <span>Cấu trúc:</span>
+                <span class="font-mono text-slate-800">Nam/Thang-Ngay/DSG/Ma-task/</span>
+              </div>
+              <div class="flex justify-between text-slate-600">
+                <span>Thành phần:</span>
+                <span class="font-medium text-slate-800">PSD gốc, Mockups, Fullprints, Fonts</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02_ORDER -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-500/30 transition-all duration-200">
+            <div class="flex justify-between items-start">
+              <div class="p-3 bg-amber-50 rounded-xl text-amber-600">
+                <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">XÓA SAU 90 NGÀY</span>
+            </div>
+            <h4 class="text-base font-bold text-slate-900 mt-4">02_ORDER (Đơn hàng Custom)</h4>
+            <p class="text-xs text-slate-500 mt-1">Lưu trữ file in (Fullprint) của các đơn hàng custom theo yêu cầu khách.</p>
+            <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs">
+              <div class="flex justify-between text-slate-600">
+                <span>Cấu trúc:</span>
+                <span class="font-mono text-slate-800">Nam/Thang-Ngay/DSG/Ma-task-OrderID/</span>
+              </div>
+              <div class="flex justify-between text-slate-600">
+                <span>Thành phần:</span>
+                <span class="font-medium text-emerald-600 font-bold">Chỉ Fullprints sản xuất (Không PSD)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03_ASSETS -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-emerald-500/30 transition-all duration-200">
+            <div class="flex justify-between items-start">
+              <div class="p-3 bg-emerald-50 rounded-xl text-emerald-600">
+                <i data-lucide="palette" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">VĨNH VIỄN</span>
+            </div>
+            <h4 class="text-base font-bold text-slate-900 mt-4">03_ASSETS (Tài nguyên chung)</h4>
+            <p class="text-xs text-slate-500 mt-1">Kho tài nguyên, Mockup, Template, Ảnh tham khảo dùng chung cho toàn bộ Designer.</p>
+            <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs">
+              <div class="flex justify-between text-slate-600">
+                <span>Nhánh chính:</span>
+                <span class="font-medium text-slate-800">MOCKUP_TEMPLATES / REFERENCES</span>
+              </div>
+              <div class="flex justify-between text-slate-600">
+                <span>Quy tắc:</span>
+                <span class="font-medium text-slate-800">Chỉ giữ file mới nhất, file cũ vào subfolder OLD/</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04_DATA -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-blue-500/30 transition-all duration-200">
+            <div class="flex justify-between items-start">
+              <div class="p-3 bg-blue-50 rounded-xl text-blue-600">
+                <i data-lucide="archive" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">READ-ONLY (LƯU TRỮ)</span>
+            </div>
+            <h4 class="text-base font-bold text-slate-900 mt-4">04_DATA (Kho lưu trữ vĩnh viễn)</h4>
+            <p class="text-xs text-slate-500 mt-1">Kho lưu trữ lâu dài cho các Task gốc đã quá hạn 3 tháng active, phục vụ tra cứu.</p>
+            <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs">
+              <div class="flex justify-between text-slate-600">
+                <span>Cấu trúc:</span>
+                <span class="font-mono text-slate-800">Giống hệt 01_TASK (Dễ dàng di chuyển)</span>
+              </div>
+              <div class="flex justify-between text-slate-600">
+                <span>Phân quyền:</span>
+                <span class="font-medium text-amber-600 font-bold">Chỉ xem (Read-only) với DSG</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Core Principles -->
+        <div class="bg-slate-900 rounded-2xl p-6 text-white">
+          <h3 class="text-md font-bold text-indigo-400 uppercase tracking-wider mb-4">3 Nguyên tắc cốt lõi của hệ thống</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="space-y-1">
+              <h4 class="text-sm font-bold text-white">1. Tách theo vòng đời</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">Phân chia rõ rệt: Task gốc dài hạn, Đơn Custom ngắn hạn (xóa sau 90 ngày) và Tài nguyên chung vĩnh viễn.</p>
+            </div>
+            <div class="space-y-1">
+              <h4 class="text-sm font-bold text-white">2. Browse kết hợp Search</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">Hệ thống thư mục được tổ chức logic để duyệt thủ công khi cần, nhưng tìm kiếm chính vẫn tối ưu qua System Upload UOYmedia search bằng Mã Task.</p>
+            </div>
+            <div class="space-y-1">
+              <h4 class="text-sm font-bold text-white">3. Cấu trúc bất biến</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">Cấu trúc thư mục tầng 1 (4 module) luôn cố định. Các yếu tố thay đổi (thời gian, nhân sự, sản phẩm) được đưa xuống tầng sâu hơn.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: INTERACTIVE TREE VIEWER -->
+      <div id="tab-tree-viewer" class="tab-content hidden space-y-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-100">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Sơ đồ Cây Thư Mục DESIGN (Mô Phỏng Thực Tế)</h3>
+              <p class="text-xs text-slate-500">Mẫu minh họa ngày 13/05/2026. Click để mở/gập các folder.</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="expandAll()" class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors">
+                Mở rộng tất cả
+              </button>
+              <button onclick="collapseAll()" class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors">
+                Thu gọn tất cả
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Tree Widget -->
+          <div class="mt-6 font-mono text-sm bg-slate-900 text-slate-300 p-6 rounded-2xl overflow-x-auto custom-scrollbar shadow-inner relative">
+            
+            <!-- Floating helper for tree interaction -->
+            <div class="absolute top-4 right-4 bg-slate-800/80 backdrop-blur-sm border border-slate-700 rounded-lg px-2.5 py-1 text-[10px] text-slate-400 select-none">
+              <i data-lucide="info" class="w-3 h-3 inline mr-1 text-indigo-400"></i> Click vào folder để khám phá cấu trúc
+            </div>
+
+            <!-- Root Folder: DESIGN -->
+            <div class="space-y-1 select-none">
+              <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5 text-white font-bold" onclick="toggleTreeNode('root-design')">
+                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-root-design"></i>
+                <i data-lucide="folder-open" class="w-4 h-4 text-indigo-400"></i>
+                <span>DESIGN/ <span class="text-[10px] font-normal text-indigo-300 uppercase tracking-wider bg-indigo-500/10 px-1.5 py-0.5 rounded border border-indigo-400/20">TẦNG 0 (ROOT)</span></span>
+              </div>
+
+              <!-- Children of Root -->
+              <div id="children-root-design" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
+                
+                <!-- 01_TASK -->
+                <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-01-task')">
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-01-task"></i>
+                  <i data-lucide="folder-open" class="w-4 h-4 text-indigo-400"></i>
+                  <span class="text-white">01_TASK/ <span class="text-slate-400 font-normal font-sans text-xs">(Lưu Task Gốc Đang Active < 3 Tháng)</span></span>
+                </div>
+                <!-- Subfolders of 01_TASK -->
+                <div id="children-node-01-task" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
+                  <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-task-2026')">
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-task-2026"></i>
+                    <i data-lucide="folder-open" class="w-4 h-4 text-yellow-500"></i>
+                    <span>2026/ <span class="text-slate-500 font-sans text-xs">Folder Năm</span></span>
+                  </div>
+                  <div id="children-node-task-2026" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
+                    <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-task-date')">
+                      <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-task-date"></i>
+                      <i data-lucide="folder-open" class="w-4 h-4 text-yellow-500"></i>
+                      <span>T05-13/ <span class="text-slate-500 font-sans text-xs">Folder Tháng-Ngày (Mẫu 13 tháng 5)</span></span>
+                    </div>
+                    <div id="children-node-task-date" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
+                      <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-task-dsg1')">
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-task-dsg1"></i>
+                        <i data-lucide="folder-open" class="w-4 h-4 text-yellow-500"></i>
+                        <span>DSG1/ <span class="text-slate-500 font-sans text-xs">Mã Designer</span></span>
+                      </div>
+                      <div id="children-node-task-dsg1" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
+                        
+                        <!-- Task Folder -->
+                        <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-task-item')">
+                          <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-task-item"></i>
+                          <i data-lucide="folder-open" class="w-4 h-4 text-teal-400"></i>
+                          <span class="text-teal-300 font-bold">SLR1-001-DSG1/ <span class="text-slate-400 font-normal font-sans text-xs">Folder Task Gốc</span></span>
+                        </div>
+                        <div id="children-node-task-item" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
+                          <div class="flex items-center space-x-2 py-0.5">
+                            <i class="w-4 h-4"></i>
+                            <i data-lucide="folder" class="w-4 h-4 text-teal-500"></i>
+                            <span>Fullprints/ <span class="text-slate-500 font-sans text-xs">(Folder chứa file in ấn để sản xuất)</span></span>
+                          </div>
+                          <div class="flex items-center space-x-2 py-0.5">
+                            <i class="w-4 h-4"></i>
+                            <i data-lucide="folder" class="w-4 h-4 text-teal-500"></i>
+                            <span>Mockups/ <span class="text-slate-500 font-sans text-xs">(Folder chứa ảnh đăng Etsy)</span></span>
+                          </div>
+                          <div class="flex items-center space-x-2 py-0.5">
+                            <i class="w-4 h-4"></i>
+                            <i data-lucide="folder" class="w-4 h-4 text-teal-500"></i>
+                            <span>Fonts/ <span class="text-slate-500 font-sans text-xs">(Folder chứa font chữ đặc trưng của task)</span></span>
+                          </div>
+                          <div class="flex items-center space-x-2 py-0.5">
+                            <i class="w-4 h-4"></i>
+                            <i data-lucide="file-text" class="w-4 h-4 text-blue-400"></i>
+                            <span class="text-blue-300">SLR1-001-DSG1.PSD <span class="text-slate-500 font-sans text-xs">(File thiết kế PSD gốc)</span></span>
+                          </div>
+                          <div class="flex items-center space-x-2 py-0.5">
+                            <i class="w-4 h-4"></i>
+                            <i data-lucide="file-text" class="w-4 h-4 text-blue-400"></i>
+                            <span class="text-blue-300">SLR1-001-DSG1-X.PSD <span class="text-slate-500 font-sans text-xs">(File PSD biến thể phụ - nếu có)</span></span>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 02_ORDER -->
+                <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-02-order')">
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-02-order"></i>
+                  <i data-lucide="folder-open" class="w-4 h-4 text-indigo-400"></i>
+                  <span class="text-white">02_ORDER/ <span class="text-slate-400 font-normal font-sans text-xs">(Lưu Đơn Custom - Xóa Sau 90 Ngày)</span></span>
+                </div>
+                <!-- Subfolders of 02_ORDER -->
+                <div id="children-node-02-order" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
+                  <div class="flex items-center space-x-2 py-0.5">
+                    <i class="w-4 h-4"></i>
+                    <i data-lucide="folder" class="w-4 h-4 text-red-500"></i>
+                    <span class="text-red-300 font-bold">_DISPUTED/ <span class="text-slate-400 font-normal font-sans text-xs">(Folder bảo vệ, chứa đơn khiếu nại để tránh bị xóa tự động)</span></span>
+                  </div>
+                  <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-order-2026')">
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-order-2026"></i>
+                    <i data-lucide="folder-open" class="w-4 h-4 text-yellow-500"></i>
+                    <span>2026/</span>
+                  </div>
+                  <div id="children-node-order-2026" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
+                    <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-order-date')">
+                      <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-order-date"></i>
+                      <i data-lucide="folder-open" class="w-4 h-4 text-yellow-500"></i>
+                      <span>T05-13/</span>
+                    </div>
+                    <div id="children-node-order-date" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
+                      <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-order-dsg1')">
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-order-dsg1"></i>
+                        <i data-lucide="folder-open" class="w-4 h-4 text-yellow-500"></i>
+                        <span>DSG1/</span>
+                      </div>
+                      <div id="children-node-order-dsg1" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
+                        
+                        <!-- Order Item Folder -->
+                        <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-order-item')">
+                          <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-order-item"></i>
+                          <i data-lucide="folder-open" class="w-4 h-4 text-amber-400"></i>
+                          <span class="text-amber-300 font-bold">SLR1-001-DSG1-ORD8821/ <span class="text-slate-400 font-normal font-sans text-xs">Folder Đơn Custom</span></span>
+                        </div>
+                        <div id="children-node-order-item" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
+                          <div class="flex items-center space-x-2 py-0.5">
+                            <i class="w-4 h-4"></i>
+                            <i data-lucide="folder" class="w-4 h-4 text-amber-500"></i>
+                            <span>Fullprints/ <span class="text-slate-500 font-sans text-xs">(Đơn custom chỉ chứa file in để sản xuất, KHÔNG lưu PSD/Mockup)</span></span>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 03_ASSETS -->
+                <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-03-assets')">
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-03-assets"></i>
+                  <i data-lucide="folder-open" class="w-4 h-4 text-indigo-400"></i>
+                  <span class="text-white">03_ASSETS/ <span class="text-slate-400 font-normal font-sans text-xs">(Tài Nguyên Dùng Chung - Vĩnh Viễn)</span></span>
+                </div>
+                <!-- Subfolders of 03_ASSETS -->
+                <div id="children-node-03-assets" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
+                  
+                  <!-- MOCKUP_TEMPLATES -->
+                  <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-assets-mockups')">
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-assets-mockups"></i>
+                    <i data-lucide="folder-open" class="w-4 h-4 text-emerald-500"></i>
+                    <span>MOCKUP_TEMPLATES/ <span class="text-slate-500 font-sans text-xs">Phân theo loại sản phẩm</span></span>
+                  </div>
+                  <div id="children-node-assets-mockups" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
+                    <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-assets-totebag')">
+                      <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-assets-totebag"></i>
+                      <i data-lucide="folder-open" class="w-4 h-4 text-emerald-500"></i>
+                      <span>Totebag/</span>
+                    </div>
+                    <div id="children-node-assets-totebag" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
+                      <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-assets-totebag-10oz')">
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-assets-totebag-10oz"></i>
+                        <i data-lucide="folder-open" class="w-4 h-4 text-emerald-500"></i>
+                        <span class="text-emerald-300">Totebag-10oz/ <span class="text-slate-500 font-sans text-xs">Thư mục phân loại</span></span>
+                      </div>
+                      <div id="children-node-assets-totebag-10oz" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
+                        <div class="flex items-center space-x-2 py-0.5">
+                          <i class="w-4 h-4"></i>
+                          <i data-lucide="file-text" class="w-4 h-4 text-blue-400"></i>
+                          <span class="text-emerald-400 font-bold">Totebag-10oz-Mockup-130526.PSD <span class="text-slate-500 font-sans text-xs">(File Mockup MỚI NHẤT)</span></span>
+                        </div>
+                        <div class="flex items-center space-x-2 py-0.5">
+                          <i class="w-4 h-4"></i>
+                          <i data-lucide="file-text" class="w-4 h-4 text-blue-400"></i>
+                          <span class="text-emerald-400 font-bold">Totebag-10oz-Template-120526.PSD <span class="text-slate-500 font-sans text-xs">(File Template MỚI NHẤT)</span></span>
+                        </div>
+                        <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-assets-totebag-old')">
+                          <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-assets-totebag-old"></i>
+                          <i data-lucide="folder-open" class="w-4 h-4 text-slate-600"></i>
+                          <span class="text-slate-400">OLD/ <span class="text-slate-500 font-sans text-xs">(Nơi tự động chuyển các file Mockup/Template phiên bản cũ)</span></span>
+                        </div>
+                        <div id="children-node-assets-totebag-old" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
+                          <div class="flex items-center space-x-2 py-0.5">
+                            <i class="w-4 h-4"></i>
+                            <i data-lucide="file-text" class="w-4 h-4 text-slate-600"></i>
+                            <span class="text-slate-500">Totebag-10oz-Mockup-100426.PSD <span class="text-slate-600 font-sans text-xs">(Bản cũ)</span></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- REFERENCES -->
+                  <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-assets-ref')">
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-assets-ref"></i>
+                    <i data-lucide="folder-open" class="w-4 h-4 text-emerald-500"></i>
+                    <span>REFERENCES/ <span class="text-slate-500 font-sans text-xs">Ảnh tham khảo, xu hướng, trend</span></span>
+                  </div>
+                  <div id="children-node-assets-ref" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
+                    <div class="flex items-center space-x-2 py-0.5">
+                      <i class="w-4 h-4"></i>
+                      <i data-lucide="folder" class="w-4 h-4 text-emerald-500"></i>
+                      <span>Trend_2026/</span>
+                    </div>
+                    <div class="flex items-center space-x-2 py-0.5">
+                      <i class="w-4 h-4"></i>
+                      <i data-lucide="folder" class="w-4 h-4 text-emerald-500"></i>
+                      <span>Holiday_Themes/</span>
+                    </div>
+                  </div>
+
+                </div>
+
+                <!-- 04_DATA -->
+                <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-04-data')">
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-04-data"></i>
+                  <i data-lucide="folder-open" class="w-4 h-4 text-indigo-400"></i>
+                  <span class="text-white">04_DATA/ <span class="text-slate-400 font-normal font-sans text-xs">(Kho Lưu Trữ Vĩnh Viễn > 3 Tháng - DSG Chỉ Xem)</span></span>
+                </div>
+                <!-- Subfolders of 04_DATA -->
+                <div id="children-node-04-data" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
+                  <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-data-2026')">
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-data-2026"></i>
+                    <i data-lucide="folder-open" class="w-4 h-4 text-blue-500"></i>
+                    <span>2026/</span>
+                  </div>
+                  <div id="children-node-data-2026" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
+                    <!-- Example of an archived month -->
+                    <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-data-date')">
+                      <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-data-date"></i>
+                      <i data-lucide="folder-open" class="w-4 h-4 text-blue-500"></i>
+                      <span>T02-15/ <span class="text-slate-500 font-sans text-xs">(Tháng 2 cũ đã hết thời gian Active 3 tháng)</span></span>
+                    </div>
+                    <div id="children-node-data-date" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
+                      <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-data-dsg1')">
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-data-dsg1"></i>
+                        <i data-lucide="folder-open" class="w-4 h-4 text-blue-500"></i>
+                        <span>DSG1/</span>
+                      </div>
+                      <div id="children-node-data-dsg1" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
+                        <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-data-item')">
+                          <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-data-item"></i>
+                          <i data-lucide="folder-open" class="w-4 h-4 text-slate-500"></i>
+                          <span class="text-slate-400 font-bold">SLR1-001-DSG1/ <span class="text-slate-500 font-sans text-xs">(Task cũ được chuyển nguyên cấu trúc từ 01_TASK sang)</span></span>
+                        </div>
+                        <div id="children-node-data-item" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
+                          <div class="flex items-center space-x-2 py-0.5">
+                            <i class="w-4 h-4"></i>
+                            <i data-lucide="folder" class="w-4 h-4 text-slate-600"></i>
+                            <span>Fullprints/</span>
+                          </div>
+                          <div class="flex items-center space-x-2 py-0.5">
+                            <i class="w-4 h-4"></i>
+                            <i data-lucide="folder" class="w-4 h-4 text-slate-600"></i>
+                            <span>Mockups/</span>
+                          </div>
+                          <div class="flex items-center space-x-2 py-0.5">
+                            <i class="w-4 h-4"></i>
+                            <i data-lucide="file-text" class="w-4 h-4 text-slate-600"></i>
+                            <span>SLR1-001-DSG1.PSD</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: LIFECYCLE & WORKFLOW -->
+      <div id="tab-lifecycle" class="tab-content hidden space-y-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <h3 class="text-lg font-bold text-slate-900 pb-4 border-b border-slate-100">Hành Trình của Task Thiết Kế & Đơn Hàng</h3>
+          <p class="text-xs text-slate-500 mt-1">Chu trình hoạt động và tối ưu hóa bộ nhớ định kỳ trên System Upload UOYmedia.</p>
+          
+          <!-- Interactive Visual Flow of Lifecycle -->
+          <div class="mt-8 relative flex flex-col md:flex-row justify-between items-start md:items-center gap-8 md:gap-4">
+            
+            <!-- Connection lines for desktop -->
+            <div class="hidden md:block absolute top-1/2 left-0 right-0 h-0.5 bg-slate-200 -translate-y-12 z-0"></div>
+
+            <!-- Step 1 -->
+            <div class="w-full md:w-1/4 flex flex-col items-center text-center relative z-10 group">
+              <div class="w-16 h-16 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center font-bold text-lg mb-3 ring-4 ring-white shadow-md shadow-indigo-100 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
+                1
+              </div>
+              <span class="text-[10px] font-bold text-indigo-600 uppercase tracking-widest">Thiết kế Task Gốc</span>
+              <h4 class="text-sm font-bold text-slate-900 mt-1">Khởi tạo</h4>
+              <p class="text-xs text-slate-500 mt-1.5 max-w-[200px] leading-relaxed">DSG tạo folder task mới trong <strong>01_TASK</strong> của ngày hôm nay để thiết kế.</p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="w-full md:w-1/4 flex flex-col items-center text-center relative z-10 group">
+              <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center font-bold text-lg mb-3 ring-4 ring-white shadow-md shadow-amber-100 group-hover:bg-amber-600 group-hover:text-white transition-all duration-300">
+                2
+              </div>
+              <span class="text-[10px] font-bold text-amber-600 uppercase tracking-widest">Khách đặt hàng</span>
+              <h4 class="text-sm font-bold text-slate-900 mt-1">Xuất Đơn Custom</h4>
+              <p class="text-xs text-slate-500 mt-1.5 max-w-[200px] leading-relaxed">DSG tải PSD từ Task gốc về, sửa đổi theo khách, lưu Fullprint vào <strong>02_ORDER</strong>.</p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="w-full md:w-1/4 flex flex-col items-center text-center relative z-10 group">
+              <div class="w-16 h-16 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center font-bold text-lg mb-3 ring-4 ring-white shadow-md shadow-rose-100 group-hover:bg-rose-600 group-hover:text-white transition-all duration-300">
+                3
+              </div>
+              <span class="text-[10px] font-bold text-rose-600 uppercase tracking-widest">Thời hạn 90 Ngày</span>
+              <h4 class="text-sm font-bold text-slate-900 mt-1">Giải phóng Bộ nhớ</h4>
+              <p class="text-xs text-slate-500 mt-1.5 max-w-[200px] leading-relaxed">Đầu tháng, Admin xóa các đơn Custom trong <strong>02_ORDER</strong> cũ (ngoại trừ các đơn Dispute).</p>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="w-full md:w-1/4 flex flex-col items-center text-center relative z-10 group">
+              <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold text-lg mb-3 ring-4 ring-white shadow-md shadow-blue-100 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
+                4
+              </div>
+              <span class="text-[10px] font-bold text-blue-600 uppercase tracking-widest">Thời hạn 3 Tháng</span>
+              <h4 class="text-sm font-bold text-slate-900 mt-1">Lưu trữ Vĩnh viễn</h4>
+              <p class="text-xs text-slate-500 mt-1.5 max-w-[200px] leading-relaxed">Admin chuyển folder Task gốc quá 3 tháng sang <strong>04_DATA</strong> và chuyển sang Read-only.</p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Detail of operations: Xóa đơn & Di dời -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <h4 class="text-sm font-bold text-rose-600 flex items-center gap-2">
+              <i data-lucide="trash-2" class="w-5 h-5"></i>
+              Chi tiết: Quy trình Xóa Đơn (02_ORDER)
+            </h4>
+            <div class="bg-rose-50 border border-rose-100 rounded-xl p-4 text-xs text-rose-800 space-y-2">
+              <p class="font-bold flex items-center gap-1">
+                <i data-lucide="alert-triangle" class="w-4 h-4"></i> Lưu ý Đặc biệt quan trọng:
+              </p>
+              <p>Trước khi xóa bất kỳ folder tháng cũ nào của đơn hàng Custom, Admin bắt buộc phải lọc các đơn đang trong tình trạng tranh chấp/khiếu nại (Dispute/Refund) qua file theo dõi và sao chép chúng sang folder bảo vệ:</p>
+              <div class="font-mono bg-white px-2.5 py-1.5 border border-rose-200 rounded text-slate-800 mt-2">
+                02_ORDER/_DISPUTED/
+              </div>
+            </div>
+            <ul class="text-xs text-slate-600 space-y-2 list-disc pl-4 leading-relaxed">
+              <li>Đầu mỗi tháng, lọc các folder của tháng cách 3 tháng (Ví dụ: Đầu tháng 8 thì lọc tháng 5).</li>
+              <li>Chỉ giữ lại các đơn tranh chấp ở _DISPUTED/, xóa sạch toàn bộ folder của tháng đó để giải phóng dung lượng lưu trữ trên System Upload UOYmedia.</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <h4 class="text-sm font-bold text-blue-600 flex items-center gap-2">
+              <i data-lucide="move" class="w-5 h-5"></i>
+              Chi tiết: Quy trình Lưu trữ (04_DATA)
+            </h4>
+            <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 text-xs text-blue-800">
+              <p class="font-bold flex items-center gap-1">
+                <i data-lucide="shield-alert" class="w-4 h-4"></i> Khóa quyền Edit khi di dời:
+              </p>
+              <p class="mt-1 leading-relaxed">
+                Sau khi chuyển folder tháng cũ sang 04_DATA, Admin phải cập nhật quyền truy cập sang <strong>Read-Only</strong> đối với toàn bộ Designer. Chỉ duy nhất Leader giữ quyền Edit để đề phòng sửa khẩn cấp.
+              </p>
+            </div>
+            <ul class="text-xs text-slate-600 space-y-2 list-disc pl-4 leading-relaxed">
+              <li>Cấu trúc bên trong 04_DATA giống hệt 01_TASK nên không cần đổi tên folder con hoặc đường dẫn.</li>
+              <li>Designer khi cần tìm lại file PSD cũ chỉ cần search Mã Task trên System Upload UOYmedia. Kết quả hiển thị cả trong 01_TASK và 04_DATA.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: NAMING VALIDATOR ONLY -->
+      <div id="tab-naming" class="tab-content hidden space-y-6">
+        
+        <!-- Naming Validator -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
+            <div class="p-2.5 bg-indigo-50 rounded-xl text-indigo-600">
+              <i data-lucide="check-square" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Bộ Kiểm Tra Tên File (Naming Validator)</h3>
+              <p class="text-xs text-slate-500">Nhập tên file hoặc thư mục bất kỳ để hệ thống tự động kiểm tra tính hợp lệ trước khi đăng tải lên <strong>System Upload UOYmedia</strong>.</p>
+            </div>
+          </div>
+          
+          <div class="mt-6 space-y-5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Nhập Tên File hoặc Thư Mục Cần Kiểm Tra</label>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <input type="text" id="val-input" oninput="validateName()" value="Totebag-10oz-Mockup-130526.PSD" placeholder="Ví dụ: Totebag-10oz-Mockup-130526.PSD" class="flex-1 text-sm bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none font-mono">
+                <button onclick="setExampleName()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-all">
+                  Dùng file mẫu chuẩn
+                </button>
+              </div>
+            </div>
+
+            <!-- Validation Results -->
+            <div id="val-result-box" class="p-5 rounded-xl border flex items-start gap-3 bg-emerald-50 border-emerald-100 text-emerald-800">
+              <div id="val-icon-container" class="p-1 bg-emerald-100 rounded-full text-emerald-600 shrink-0">
+                <i data-lucide="check" class="w-5 h-5"></i>
+              </div>
+              <div class="w-full">
+                <h4 id="val-title" class="text-sm font-bold">Tên File Hợp Lệ!</h4>
+                <p id="val-desc" class="text-xs text-emerald-700 mt-1 leading-relaxed">File tuân thủ đầy đủ quy ước lưu trữ. An toàn khi lưu trữ trên System Upload UOYmedia.</p>
+                
+                <!-- Detailed Rule Checks -->
+                <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-4 border-t border-emerald-100/60">
+                  <div class="flex items-center gap-2">
+                    <span id="chk-accent" class="text-emerald-600 font-bold"><i data-lucide="check" class="w-3.5 h-3.5 inline"></i> Không dấu</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span id="chk-space" class="text-emerald-600 font-bold"><i data-lucide="check" class="w-3.5 h-3.5 inline"></i> Không khoảng trắng</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span id="chk-char" class="text-emerald-600 font-bold"><i data-lucide="check" class="w-3.5 h-3.5 inline"></i> Không ký tự lạ</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span id="chk-date" class="text-emerald-600 font-bold"><i data-lucide="check" class="w-3.5 h-3.5 inline"></i> Có ngày đúng định dạng</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Naming Cheat Sheet for easier UX reference -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-sm font-bold text-slate-900 pb-3 border-b border-slate-100 flex items-center gap-2">
+            <i data-lucide="list-checks" class="w-4 h-4 text-indigo-500"></i>
+            Quy Ước Đặt Tên Nhanh (Naming Quick Reference)
+          </h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+            <div class="space-y-3">
+              <h4 class="font-bold text-slate-700 uppercase tracking-wider text-[10px]">Cú pháp chung</h4>
+              <ul class="space-y-2 text-slate-600 list-disc pl-4 leading-relaxed">
+                <li><strong>Mã Task:</strong> <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-indigo-600">[Mã Seller]-[ID Task]-[Mã Designer]</code> (Ví dụ: <code class="font-mono">SLR1-001-DSG1</code>)</li>
+                <li><strong>Folder đơn Custom:</strong> <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-indigo-600">[Mã task]-ORD[ID]</code> (Ví dụ: <code class="font-mono">SLR1-001-DSG1-ORD8821</code>)</li>
+                <li><strong>File PSD task:</strong> <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-indigo-600">[Mã task].PSD</code> hoặc <code class="font-mono">SLR1-001-DSG1-X.PSD</code></li>
+              </ul>
+            </div>
+
+            <div class="space-y-3">
+              <h4 class="font-bold text-slate-700 uppercase tracking-wider text-[10px]">Tài nguyên hệ thống (03_ASSETS)</h4>
+              <ul class="space-y-2 text-slate-600 list-disc pl-4 leading-relaxed">
+                <li><strong>File Mockup:</strong> <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-emerald-600">[Loại]-[Phân loại]-Mockup-[DDMMYY].PSD</code></li>
+                <li><strong>File Template:</strong> <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-emerald-600">[Loại]-[Phân loại]-Template-[DDMMYY].PSD</code></li>
+                <li><strong>Ví dụ chuẩn:</strong> <code class="font-mono bg-slate-50 border border-slate-200 px-1.5 py-0.5 rounded text-slate-800">Totebag-10oz-Mockup-130526.PSD</code></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TAB 5: OPERATIONS & ROLES -->
+      <div id="tab-operations" class="tab-content hidden space-y-6">
+        
+        <!-- Role Permissions -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <h3 class="text-lg font-bold text-slate-900 pb-4 border-b border-slate-100">Bảng Phân Quyền Chi Tiết (Permissions Matrix)</h3>
+          
+          <div class="mt-4 overflow-x-auto custom-scrollbar">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold text-xs uppercase">
+                  <th class="py-3 px-4">Phân hệ (Module)</th>
+                  <th class="py-3 px-4">Designer</th>
+                  <th class="py-3 px-4">Seller</th>
+                  <th class="py-3 px-4">Leader / Admin</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td class="py-3.5 px-4 font-bold text-slate-900">01_TASK (Active)</td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-indigo-50 text-indigo-600">Edit / Thêm</span>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-indigo-50 text-indigo-600">Edit / Thêm</span>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-emerald-50 text-emerald-600">Full Access</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-bold text-slate-900">02_ORDER (Đơn Custom)</td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-indigo-50 text-indigo-600">Edit / Thêm</span>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-indigo-50 text-indigo-600">Edit / Thêm</span>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-emerald-50 text-emerald-600">Full Access</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-bold text-slate-900">03_ASSETS (Tài nguyên)</td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-amber-50 text-amber-600">Thêm / Đọc (OLD/)</span>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-slate-100 text-slate-500">Chỉ Xem (View)</span>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-emerald-50 text-emerald-600">Full Access (Review)</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-bold text-slate-900">04_DATA (Lưu trữ)</td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-slate-100 text-slate-500">Chỉ Xem (Read-only)</span>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-slate-100 text-slate-500">Chỉ Xem (Read-only)</span>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-emerald-50 text-emerald-600">Full Access</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Workflow Checklist -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Designer Checklist -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="user" class="w-5 h-5 text-indigo-600"></i>
+              Checklist Hằng Ngày Của Designer
+            </h3>
+            
+            <div class="space-y-3">
+              <label class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer select-none">
+                <input type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 mt-1">
+                <div class="text-xs">
+                  <p class="font-bold text-slate-800">Tạo Task Gốc mới</p>
+                  <p class="text-slate-500 mt-0.5">Vào đúng 01_TASK/[Năm]/[T-Tháng-Ngày]/[DSG mình]/, tạo folder theo mã Task.</p>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer select-none">
+                <input type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 mt-1">
+                <div class="text-xs">
+                  <p class="font-bold text-slate-800">Khởi tạo thư mục Đơn Custom</p>
+                  <p class="text-slate-500 mt-0.5">Vào đúng 02_ORDER/[Năm]/[T-Tháng-Ngày]/[DSG mình]/, tạo folder [Mã task-OrderID].</p>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer select-none">
+                <input type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 mt-1">
+                <div class="text-xs">
+                  <p class="font-bold text-slate-800">Lưu Fullprint cho đơn</p>
+                  <p class="text-slate-500 mt-0.5">Chỉ lưu file PNG/PDF sản xuất vào folder đơn vừa tạo. Tuyệt đối KHÔNG lưu PSD hay Mockup vào đây.</p>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer select-none">
+                <input type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 mt-1">
+                <div class="text-xs">
+                  <p class="font-bold text-slate-800">Áp dụng Asset chung</p>
+                  <p class="text-slate-500 mt-0.5">Vào 03_ASSETS/MOCKUP_TEMPLATES/ để lấy mockup mới nhất. Tránh tự lưu lung tung.</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Admin/Leader Checklist -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="shield" class="w-5 h-5 text-indigo-600"></i>
+              Checklist Định Kỳ Của Leader / Admin
+            </h3>
+            
+            <div class="space-y-3">
+              <label class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer select-none">
+                <input type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 mt-1">
+                <div class="text-xs">
+                  <p class="font-bold text-slate-800">Quét rác 03_ASSETS (Hằng Tuần)</p>
+                  <p class="text-slate-500 mt-0.5">Kiểm tra các file mới đăng tải, chỉnh sửa file sai định dạng, dọn dẹp các bản nháp.</p>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer select-none">
+                <input type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 mt-1">
+                <div class="text-xs">
+                  <p class="font-bold text-slate-800">Di dời Task cũ sang 04_DATA (Đầu Tháng)</p>
+                  <p class="text-slate-500 mt-0.5">Di chuyển folder tháng cách hiện tại 3 tháng. Đổi phân quyền folder thành Read-only đối với Designer.</p>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer select-none">
+                <input type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 mt-1">
+                <div class="text-xs">
+                  <p class="font-bold text-slate-800">Xử lý dọn dẹp 02_ORDER (Đầu Tháng)</p>
+                  <p class="text-slate-500 mt-0.5">Lọc các đơn Dispute sang _DISPUTED/, sau đó xóa toàn bộ folder tháng cũ cách 3 tháng.</p>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer select-none">
+                <input type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 mt-1">
+                <div class="text-xs">
+                  <p class="font-bold text-slate-800">Lưu trữ cuối năm (Ngoại tuyến nếu cần)</p>
+                  <p class="text-slate-500 mt-0.5">Khi folder 04_DATA chạm mốc ~15,000 ngày, thực hiện chuyển dữ liệu các năm quá cũ (ví dụ 2024, 2025) sang không gian lưu trữ dự phòng UOYmedia riêng biệt.</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Notification Toast (replaces native alert) -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-800 flex items-center gap-2 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 z-50">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+    <span id="toast-msg" class="text-xs font-semibold">Đã sao chép!</span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-auto py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500">
+      &copy; 2026 POD Design Team. Toàn bộ thông tin được thiết kế trực quan hóa dựa trên tài liệu hệ thống v2.0 của System Upload UOYmedia.
+    </div>
+  </footer>
+
+  <script>
+    // Initialize icons on load
+    window.onload = function() {
+      lucide.createIcons();
+      validateName();
+    };
+
+    // Tab switcher
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-indigo-50', 'text-indigo-600');
+        btn.classList.add('text-slate-600', 'hover:bg-slate-50', 'hover:text-slate-900');
+      });
+
+      const activeBtn = document.getElementById('btn-' + tabId);
+      activeBtn.classList.add('bg-indigo-50', 'text-indigo-600');
+      activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-50', 'hover:text-slate-900');
+    }
+
+    // Expandable tree interactions
+    function toggleTreeNode(nodeId) {
+      const children = document.getElementById('children-' + nodeId);
+      const icon = document.getElementById('icon-' + nodeId);
+      
+      if (children.classList.contains('hidden')) {
+        children.classList.remove('hidden');
+        icon.classList.remove('-rotate-90');
+      } else {
+        children.classList.add('hidden');
+        icon.classList.add('-rotate-90');
+      }
+    }
+
+    function expandAll() {
+      document.querySelectorAll('[id^="children-node-"]').forEach(el => el.classList.remove('hidden'));
+      document.querySelectorAll('[id^="icon-node-"]').forEach(el => el.classList.remove('-rotate-90'));
+    }
+
+    // Collapse tree structure except root and level 1
+    function collapseAll() {
+      document.querySelectorAll('[id^="children-node-"]').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('[id^="icon-node-"]').forEach(el => el.classList.add('-rotate-90'));
+    }
+
+    // Custom Toast instead of alert()
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').innerText = message;
+      
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 2500);
+    }
+
+    // Naming Validator Logic
+    function validateName() {
+      const input = document.getElementById('val-input').value.trim();
+      const resultBox = document.getElementById('val-result-box');
+      const iconContainer = document.getElementById('val-icon-container');
+      const title = document.getElementById('val-title');
+      const desc = document.getElementById('val-desc');
+
+      const chkAccent = document.getElementById('chk-accent');
+      const chkSpace = document.getElementById('chk-space');
+      const chkChar = document.getElementById('chk-char');
+      const chkDate = document.getElementById('chk-date');
+
+      // Rules flags
+      let hasAccent = false;
+      let hasSpace = false;
+      let hasForbiddenChar = false;
+      let hasCorrectDate = false;
+
+      // Check accent (Tiếng Việt có dấu)
+      const accentRegex = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ]/;
+      hasAccent = accentRegex.test(input);
+
+      // Check spaces
+      hasSpace = /\s/.test(input);
+
+      // Check forbidden characters: /\:*?"<>|#%
+      const forbiddenRegex = /[\\/:*?"<>|#%]/;
+      hasForbiddenChar = forbiddenRegex.test(input);
+
+      // Check date format at the end before extension (DDMMYY)
+      // Expecting something like: -130526.PSD or -090526
+      const dateRegex = /-\d{6}(?=\.[a-zA-Z0-9]+$|$)/;
+      hasCorrectDate = dateRegex.test(input);
+
+      // Update checkmarks visually
+      updateCheckElement(chkAccent, !hasAccent, "Không dấu", "Có dấu Tiếng Việt");
+      updateCheckElement(chkSpace, !hasSpace, "Không khoảng trắng", "Có khoảng trắng");
+      updateCheckElement(chkChar, !hasForbiddenChar, "Không ký tự lạ", "Có ký tự lạ (\\ / : * ? \" < > | # %)");
+      updateCheckElement(chkDate, hasCorrectDate, "Có ngày hợp lệ (DDMMYY)", "Thiếu ngày (DDMMYY) ở cuối");
+
+      // Set global box state
+      if (!hasAccent && !hasSpace && !hasForbiddenChar && hasCorrectDate) {
+        // Valid
+        resultBox.className = "p-4 rounded-xl border flex items-start gap-3 bg-emerald-50 border-emerald-100 text-emerald-800";
+        iconContainer.className = "p-1 bg-emerald-100 rounded-full text-emerald-600 shrink-0";
+        iconContainer.innerHTML = '<i data-lucide="check" class="w-5 h-5"></i>';
+        title.innerText = "Tên File Hợp Lệ!";
+        desc.innerText = "File tuân thủ đầy đủ quy ước lưu trữ. An toàn khi lưu trữ trên System Upload UOYmedia.";
+      } else {
+        // Invalid
+        resultBox.className = "p-4 rounded-xl border flex items-start gap-3 bg-rose-50 border-rose-100 text-rose-800";
+        iconContainer.className = "p-1 bg-rose-100 rounded-full text-rose-600 shrink-0";
+        iconContainer.innerHTML = '<i data-lucide="x" class="w-5 h-5"></i>';
+        title.innerText = "Tên File Chưa Đạt Chuẩn!";
+        desc.innerText = "Hãy sửa các lỗi tích đỏ dưới đây để tránh bị lỗi hệ thống/lỗi encoding hoặc sắp xếp sai thư mục.";
+      }
+
+      lucide.createIcons();
+    }
+
+    function updateCheckElement(el, isValid, validText, invalidText) {
+      if (isValid) {
+        el.className = "text-emerald-600 font-bold flex items-center gap-1";
+        el.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i> ${validText}`;
+      } else {
+        el.className = "text-rose-600 font-bold flex items-center gap-1";
+        el.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4"></i> ${invalidText}`;
+      }
+    }
+
+    // Helper to test with a valid pre-formatted mock name
+    function setExampleName() {
+      document.getElementById('val-input').value = "Tshirt-Gildan-White-Front-Mockup-130526.PSD";
+      validateName();
+    }
+  </script>
+</body>
+</html>
