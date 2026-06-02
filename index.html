@@ -286,7 +286,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-100">
             <div>
               <h3 class="text-lg font-bold text-slate-900">Sơ đồ Cây Thư Mục DESIGN (Không Thư Mục Con Bên Trong Task/Order)</h3>
-              <p class="text-xs text-slate-500">Mẫu minh họa cấu trúc không subfolder ngày 13/05/2026. Click để mở/gập các folder.</p>
+              <p class="text-xs text-slate-500">Mẫu minh họa cấu trúc không subfolder ngày 01/06/2026. Click để mở/gập các folder.</p>
             </div>
             <div class="flex gap-2">
               <button onclick="expandAll()" class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors">
@@ -334,13 +334,13 @@
                     <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-task-date')">
                       <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-task-date"></i>
                       <i data-lucide="folder-open" class="w-4 h-4 text-yellow-500"></i>
-                      <span>T05-13/ <span class="text-slate-500 font-sans text-xs">Folder Tháng-Ngày (Mẫu 13 tháng 5)</span></span>
+                      <span>T06-01/ <span class="text-slate-500 font-sans text-xs">Folder Tháng-Ngày (Mẫu ngày 01 tháng 06)</span></span>
                     </div>
                     <div id="children-node-task-date" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
                       <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-task-dsg1')">
                         <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-task-dsg1"></i>
                         <i data-lucide="folder-open" class="w-4 h-4 text-yellow-500"></i>
-                        <span>DSG1/ <span class="text-slate-500 font-sans text-xs">Mã Designer</span></span>
+                        <span>DSG1/ <span class="text-slate-500 font-sans text-xs">Tên Designer, viết hoa, không dấu</span></span>
                       </div>
                       <div id="children-node-task-dsg1" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
                         
@@ -406,13 +406,13 @@
                     <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-order-date')">
                       <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-order-date"></i>
                       <i data-lucide="folder-open" class="w-4 h-4 text-yellow-500"></i>
-                      <span>T05-13/</span>
+                      <span>T06-01/ <span class="text-slate-500 font-sans text-xs">Folder Tháng-Ngày (Mẫu ngày 01 tháng 06)</span></span>
                     </div>
                     <div id="children-node-order-date" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
                       <div class="tree-node cursor-pointer flex items-center space-x-2 py-0.5" onclick="toggleTreeNode('node-order-dsg1')">
                         <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="icon-node-order-dsg1"></i>
                         <i data-lucide="folder-open" class="w-4 h-4 text-yellow-500"></i>
-                        <span>DSG1/</span>
+                        <span>DSG1/ <span class="text-slate-500 font-sans text-xs">Tên Designer, viết hoa, không dấu</span></span>
                       </div>
                       <div id="children-node-order-dsg1" class="pl-6 space-y-1 border-l border-slate-800 ml-2">
                         
@@ -1067,6 +1067,7 @@
     }
 
     // Helper to test with a valid pre-formatted mock name
+    // (Kept as static asset reference)
     function setExampleName() {
       document.getElementById('val-input').value = "Tshirt-Gildan-White-Front-Mockup-130526.PSD";
       validateName();
